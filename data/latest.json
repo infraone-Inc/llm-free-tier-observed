@@ -1,6 +1,6 @@
 {
  "dataset": "llm-free-tier-observed",
- "version": "2026-12-05",
+ "version": "2026-12-06",
  "publisher": "株式会社インフラワン (InfraOne Inc.)",
  "url": "https://infraone.jp/data/llm-free-tier/",
  "license": "CC BY 4.0",
@@ -38,23 +38,23 @@
    "observed_notes": [],
    "observed": {
     "period": [
-     "2026-10-06",
-     "2026-12-05"
+     "2026-10-07",
+     "2026-12-06"
     ],
-    "successful_calls": 1203,
-    "failed_calls": 547,
-    "failure_rate": 0.313,
+    "successful_calls": 1212,
+    "failed_calls": 546,
+    "failure_rate": 0.311,
     "models_succeeded": {
-     "@cf/openai/gpt-oss-120b": 737,
-     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": 222,
-     "@cf/mistralai/mistral-small-3.1-24b-instruct": 198,
+     "@cf/openai/gpt-oss-120b": 743,
+     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": 223,
+     "@cf/mistralai/mistral-small-3.1-24b-instruct": 200,
      "@cf/qwen/qwen3.8-27b": 35,
      "@cf/cloudflare/clef-flash": 11
     },
     "kinds": {
      "timeout": {
       "label": "応答の時間切れ",
-      "count": 173,
+      "count": 172,
       "days_with_event": 45,
       "by_hour_utc": [
        1,
@@ -72,7 +72,7 @@
        13,
        25,
        26,
-       15,
+       14,
        13,
        7,
        5,
@@ -85,12 +85,12 @@
       "body_templates": [
        {
         "text": "The read operation timed out",
-        "n": 173
+        "n": 172
        }
       ],
       "details": {},
       "hours_to_next_success": {
-       "n": 173,
+       "n": 172,
        "median": 0.0,
        "p90": 2.9,
        "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
@@ -251,17 +251,17 @@
    ],
    "observed": {
     "period": [
-     "2026-10-06",
-     "2026-12-05"
+     "2026-10-07",
+     "2026-12-06"
     ],
-    "successful_calls": 8228,
-    "failed_calls": 3861,
+    "successful_calls": 8255,
+    "failed_calls": 3867,
     "failure_rate": 0.319,
     "models_succeeded": {
-     "gemini-3.5-flash-lite": 3479,
-     "gemini-3.1-flash-lite": 2988,
-     "gemma-4-26b-a4b-it": 1006,
-     "gemini-3.6-flash": 449,
+     "gemini-3.5-flash-lite": 3489,
+     "gemini-3.1-flash-lite": 2997,
+     "gemma-4-26b-a4b-it": 1011,
+     "gemini-3.6-flash": 452,
      "gemini-3.8-flash": 222,
      "gemini-3.5-flash": 65,
      "gemini-3.7-flash": 19
@@ -269,8 +269,8 @@
     "kinds": {
      "timeout": {
       "label": "応答の時間切れ",
-      "count": 1180,
-      "days_with_event": 59,
+      "count": 1181,
+      "days_with_event": 60,
       "by_hour_utc": [
        20,
        16,
@@ -285,10 +285,10 @@
        47,
        48,
        71,
-       123,
+       121,
        105,
        103,
-       118,
+       121,
        74,
        60,
        38,
@@ -300,12 +300,12 @@
       "body_templates": [
        {
         "text": "The read operation timed out",
-        "n": 1180
+        "n": 1181
        }
       ],
       "details": {},
       "hours_to_next_success": {
-       "n": 1180,
+       "n": 1181,
        "median": 0.0,
        "p90": 0.3,
        "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
@@ -313,8 +313,8 @@
      },
      "overloaded": {
       "label": "事業者の混雑 (503)",
-      "count": 1972,
-      "days_with_event": 58,
+      "count": 1977,
+      "days_with_event": 59,
       "by_hour_utc": [
        27,
        44,
@@ -331,25 +331,25 @@
        87,
        109,
        165,
-       294,
-       219,
+       296,
+       221,
        140,
        148,
        95,
        54,
-       52,
+       53,
        33,
        56
       ],
       "body_templates": [
        {
         "text": "{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in…",
-        "n": 1972
+        "n": 1977
        }
       ],
       "details": {},
       "hours_to_next_success": {
-       "n": 1972,
+       "n": 1977,
        "median": 0.0,
        "p90": 0.1,
        "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
@@ -577,13 +577,13 @@
    "observed": {
     "period": [
      "2026-10-08",
-     "2026-12-04"
+     "2026-12-06"
     ],
-    "successful_calls": 1843,
+    "successful_calls": 1844,
     "failed_calls": 1893,
     "failure_rate": 0.507,
     "models_succeeded": {
-     "qwen/qwen3.8-27b": 979,
+     "qwen/qwen3.8-27b": 980,
      "openai/gpt-oss-120b": 864
     },
     "kinds": {
