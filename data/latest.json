@@ -1,6 +1,6 @@
 {
  "dataset": "llm-free-tier-observed",
- "version": "2026-12-08",
+ "version": "2026-12-09",
  "publisher": "株式会社インフラワン (InfraOne Inc.)",
  "url": "https://infraone.jp/data/llm-free-tier/",
  "license": "CC BY 4.0",
@@ -39,45 +39,89 @@
    "observed": {
     "period": [
      "2026-10-10",
-     "2026-12-08"
+     "2026-12-09"
     ],
-    "successful_calls": 1231,
-    "failed_calls": 537,
-    "failure_rate": 0.304,
+    "successful_calls": 1263,
+    "failed_calls": 540,
+    "failure_rate": 0.3,
     "models_succeeded": {
-     "@cf/openai/gpt-oss-120b": 757,
-     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": 224,
-     "@cf/mistralai/mistral-small-3.1-24b-instruct": 203,
-     "@cf/qwen/qwen3.8-27b": 36,
+     "@cf/openai/gpt-oss-120b": 770,
+     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": 232,
+     "@cf/mistralai/mistral-small-3.1-24b-instruct": 212,
+     "@cf/qwen/qwen3.8-27b": 38,
      "@cf/cloudflare/clef-flash": 11
     },
     "kinds": {
-     "quota_day": {
-      "label": "1日の無料の割り当てを使い切った",
-      "count": 43,
-      "days_with_event": 16,
+     "timeout": {
+      "label": "応答の時間切れ",
+      "count": 170,
+      "days_with_event": 44,
       "by_hour_utc": [
-       10,
+       3,
        0,
-       1,
+       2,
        0,
-       1,
-       1,
-       5,
-       2,
-       2,
        4,
+       6,
        1,
+       0,
+       9,
        0,
        6,
+       2,
+       10,
+       25,
+       25,
+       14,
+       15,
+       7,
+       5,
+       10,
+       10,
+       4,
+       11,
+       1
+      ],
+      "body_templates": [
+       {
+        "text": "The read operation timed out",
+        "n": 170
+       }
+      ],
+      "details": {},
+      "hours_to_next_success": {
+       "n": 170,
+       "median": 0.0,
+       "p90": 2.7,
+       "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
+      }
+     },
+     "quota_day": {
+      "label": "1日の無料の割り当てを使い切った",
+      "count": 52,
+      "days_with_event": 17,
+      "by_hour_utc": [
+       11,
        0,
        2,
-       1,
-       0,
        0,
        1,
        1,
+       6,
+       2,
+       3,
        4,
+       1,
+       0,
+       7,
+       0,
+       3,
+       1,
+       0,
+       0,
+       1,
+       2,
+       6,
        0,
        0,
        1
@@ -85,21 +129,20 @@
       "body_templates": [
        {
         "text": "{\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000…",
-        "n": 43
+        "n": 52
        }
       ],
       "details": {},
       "reset_check": {
-       "resets": 16,
-       "first_call_after_reset_succeeded": 8,
-       "first_call_after_reset_still_limited": 6,
-       "no_call_within_6h_or_other_error": 2,
+       "resets": 17,
+       "first_call_after_reset_succeeded": 7,
+       "first_call_after_reset_still_limited": 7,
+       "no_call_within_6h_or_other_error": 3,
        "minutes_to_first_success_after_reset": {
-        "n": 8,
+        "n": 7,
         "median": 3.0,
         "max": 116.5,
         "values": [
-         2,
          1,
          3,
          0,
@@ -114,8 +157,8 @@
      },
      "other": {
       "label": "その他",
-      "count": 327,
-      "days_with_event": 45,
+      "count": 318,
+      "days_with_event": 44,
       "by_hour_utc": [
        15,
        4,
@@ -123,7 +166,7 @@
        7,
        5,
        7,
-       25,
+       16,
        6,
        12,
        2,
@@ -145,7 +188,7 @@
       "body_templates": [
        {
         "text": "{\"errors\":[{\"message\":\"AiError: Bad input: Error: required properties at '/' are…",
-        "n": 227
+        "n": 218
        },
        {
         "text": "reply was not the requested token=[REDACTED]",
@@ -158,53 +201,9 @@
       ],
       "details": {},
       "hours_to_next_success": {
-       "n": 327,
-       "median": 5.8,
-       "p90": 37.7,
-       "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
-      }
-     },
-     "timeout": {
-      "label": "応答の時間切れ",
-      "count": 167,
-      "days_with_event": 44,
-      "by_hour_utc": [
-       3,
-       0,
-       2,
-       0,
-       4,
-       6,
-       1,
-       0,
-       9,
-       0,
-       6,
-       2,
-       10,
-       25,
-       25,
-       14,
-       13,
-       7,
-       5,
-       9,
-       10,
-       4,
-       11,
-       1
-      ],
-      "body_templates": [
-       {
-        "text": "The read operation timed out",
-        "n": 167
-       }
-      ],
-      "details": {},
-      "hours_to_next_success": {
-       "n": 167,
-       "median": 0.0,
-       "p90": 2.7,
+       "n": 318,
+       "median": 5.6,
+       "p90": 38.0,
        "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
       }
      }
@@ -251,51 +250,139 @@
    ],
    "observed": {
     "period": [
-     "2026-10-09",
-     "2026-12-08"
+     "2026-10-10",
+     "2026-12-09"
     ],
-    "successful_calls": 8207,
-    "failed_calls": 3902,
+    "successful_calls": 8620,
+    "failed_calls": 4102,
     "failure_rate": 0.322,
     "models_succeeded": {
-     "gemini-3.5-flash-lite": 3478,
-     "gemini-3.1-flash-lite": 2996,
-     "gemma-4-26b-a4b-it": 1009,
-     "gemini-3.6-flash": 447,
-     "gemini-3.8-flash": 195,
-     "gemini-3.5-flash": 63,
-     "gemini-3.7-flash": 19
+     "gemini-3.5-flash-lite": 3655,
+     "gemini-3.1-flash-lite": 3232,
+     "gemma-4-26b-a4b-it": 1025,
+     "gemini-3.6-flash": 472,
+     "gemini-3.8-flash": 189,
+     "gemini-3.5-flash": 45,
+     "gemini-3.7-flash": 2
     },
     "kinds": {
+     "overloaded": {
+      "label": "事業者の混雑 (503)",
+      "count": 2176,
+      "days_with_event": 61,
+      "by_hour_utc": [
+       40,
+       54,
+       34,
+       48,
+       58,
+       36,
+       28,
+       40,
+       36,
+       62,
+       76,
+       68,
+       79,
+       100,
+       160,
+       315,
+       280,
+       159,
+       149,
+       107,
+       92,
+       59,
+       40,
+       56
+      ],
+      "body_templates": [
+       {
+        "text": "{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in…",
+        "n": 2176
+       }
+      ],
+      "details": {},
+      "hours_to_next_success": {
+       "n": 2176,
+       "median": 0.0,
+       "p90": 0.1,
+       "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
+      }
+     },
+     "timeout": {
+      "label": "応答の時間切れ",
+      "count": 1218,
+      "days_with_event": 61,
+      "by_hour_utc": [
+       26,
+       16,
+       30,
+       29,
+       25,
+       32,
+       23,
+       43,
+       49,
+       26,
+       43,
+       45,
+       66,
+       118,
+       97,
+       98,
+       123,
+       80,
+       60,
+       47,
+       42,
+       31,
+       39,
+       30
+      ],
+      "body_templates": [
+       {
+        "text": "The read operation timed out",
+        "n": 1218
+       }
+      ],
+      "details": {},
+      "hours_to_next_success": {
+       "n": 1218,
+       "median": 0.0,
+       "p90": 0.3,
+       "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
+      }
+     },
      "quota_day": {
       "label": "1日の上限 (本文に PerDay の上限名)",
       "count": 110,
-      "days_with_event": 34,
+      "days_with_event": 35,
       "by_hour_utc": [
        1,
        6,
        7,
-       9,
-       9,
-       5,
+       11,
+       8,
+       4,
        1,
-       1,
+       2,
        0,
        4,
-       2,
+       0,
        7,
        5,
        6,
        1,
-       1,
+       0,
        2,
        2,
        5,
        11,
-       8,
-       9,
+       10,
+       10,
        5,
-       3
+       2
       ],
       "body_templates": [
        {
@@ -314,7 +401,7 @@
         20
        ],
        "retry_delay_s_samples": {
-        "median": 42396.0,
+        "median": 41100.0,
         "n": 110
        },
        "models": [
@@ -350,14 +437,14 @@
      },
      "other": {
       "label": "その他",
-      "count": 531,
-      "days_with_event": 39,
+      "count": 523,
+      "days_with_event": 37,
       "by_hour_utc": [
        7,
        13,
        16,
        9,
-       13,
+       12,
        20,
        24,
        20,
@@ -367,9 +454,9 @@
        29,
        36,
        32,
-       23,
-       47,
-       43,
+       21,
+       46,
+       39,
        55,
        32,
        19,
@@ -381,12 +468,12 @@
       "body_templates": [
        {
         "text": "{ \"error\": { \"code\": 500, \"message\": \"Internal error encountered.\", \"status\": \"INTERNAL\" } }",
-        "n": 531
+        "n": 523
        }
       ],
       "details": {},
       "hours_to_next_success": {
-       "n": 531,
+       "n": 523,
        "median": 0.0,
        "p90": 0.1,
        "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
@@ -394,17 +481,17 @@
      },
      "quota_minute": {
       "label": "分の上限 (本文に待ち時間)",
-      "count": 59,
-      "days_with_event": 25,
+      "count": 75,
+      "days_with_event": 26,
       "by_hour_utc": [
        0,
-       1,
-       0,
-       0,
-       1,
        2,
        0,
-       2,
+       0,
+       3,
+       4,
+       3,
+       3,
        3,
        1,
        1,
@@ -413,19 +500,19 @@
        5,
        2,
        9,
-       8,
+       7,
+       2,
+       3,
+       0,
+       14,
        1,
-       3,
-       0,
-       9,
-       0,
-       3,
+       4,
        1
       ],
       "body_templates": [
        {
         "text": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and…",
-        "n": 59
+        "n": 75
        }
       ],
       "details": {
@@ -440,101 +527,13 @@
        ],
        "retry_delay_s_samples": {
         "median": 31.0,
-        "n": 59
+        "n": 75
        },
        "models": [
         "gemini-3.5-flash-lite",
         "gemini-3.8-flash",
         "gemma-4-26b"
        ]
-      }
-     },
-     "timeout": {
-      "label": "応答の時間切れ",
-      "count": 1167,
-      "days_with_event": 59,
-      "by_hour_utc": [
-       20,
-       11,
-       29,
-       26,
-       25,
-       27,
-       17,
-       33,
-       47,
-       38,
-       47,
-       46,
-       66,
-       118,
-       102,
-       106,
-       121,
-       75,
-       60,
-       39,
-       23,
-       25,
-       36,
-       30
-      ],
-      "body_templates": [
-       {
-        "text": "The read operation timed out",
-        "n": 1167
-       }
-      ],
-      "details": {},
-      "hours_to_next_success": {
-       "n": 1167,
-       "median": 0.0,
-       "p90": 0.3,
-       "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
-      }
-     },
-     "overloaded": {
-      "label": "事業者の混雑 (503)",
-      "count": 2035,
-      "days_with_event": 60,
-      "by_hour_utc": [
-       35,
-       44,
-       30,
-       44,
-       48,
-       32,
-       20,
-       20,
-       35,
-       70,
-       76,
-       69,
-       79,
-       100,
-       164,
-       310,
-       271,
-       148,
-       149,
-       95,
-       54,
-       53,
-       33,
-       56
-      ],
-      "body_templates": [
-       {
-        "text": "{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in…",
-        "n": 2035
-       }
-      ],
-      "details": {},
-      "hours_to_next_success": {
-       "n": 2035,
-       "median": 0.0,
-       "p90": 0.1,
-       "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
       }
      }
     }
@@ -575,21 +574,21 @@
    "observed_notes": [],
    "observed": {
     "period": [
-     "2026-10-09",
-     "2026-12-08"
+     "2026-10-10",
+     "2026-12-09"
     ],
-    "successful_calls": 1858,
-    "failed_calls": 1864,
-    "failure_rate": 0.501,
+    "successful_calls": 1833,
+    "failed_calls": 1848,
+    "failure_rate": 0.502,
     "models_succeeded": {
-     "qwen/qwen3.8-27b": 1007,
-     "openai/gpt-oss-120b": 851
+     "qwen/qwen3.8-27b": 1010,
+     "openai/gpt-oss-120b": 823
     },
     "kinds": {
      "quota_minute": {
       "label": "分の上限 (本文に待ち時間)",
-      "count": 746,
-      "days_with_event": 43,
+      "count": 730,
+      "days_with_event": 44,
       "by_hour_utc": [
        12,
        14,
@@ -600,34 +599,34 @@
        14,
        18,
        22,
+       10,
        11,
-       19,
        10,
        29,
        9,
-       23,
-       72,
+       21,
+       66,
        64,
        105,
        73,
        25,
        13,
        58,
-       42,
+       43,
        28
       ],
       "body_templates": [
        {
         "text": "{\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `<id>` service…",
-        "n": 347
+        "n": 339
        },
        {
         "text": "{\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `<id>`…",
-        "n": 203
+        "n": 198
        },
        {
         "text": "{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `<id>` service…",
-        "n": 191
+        "n": 188
        }
       ],
       "details": {}
@@ -800,75 +799,23 @@
    "observed_notes": [],
    "observed": {
     "period": [
-     "2026-10-09",
-     "2026-12-08"
+     "2026-10-10",
+     "2026-12-09"
     ],
-    "successful_calls": 841,
+    "successful_calls": 815,
     "failed_calls": 301,
-    "failure_rate": 0.264,
+    "failure_rate": 0.27,
     "models_succeeded": {
-     "nvidia/nemotron-3-ultra-550b-a55b:free": 499,
-     "nvidia/nemotron-3-super-120b-a12b:free": 137,
-     "nvidia/nemotron-3.5-lightning:free": 122,
+     "nvidia/nemotron-3-ultra-550b-a55b:free": 487,
+     "nvidia/nemotron-3-super-120b-a12b:free": 124,
+     "nvidia/nemotron-3.5-lightning:free": 121,
      "dots-studio/dots-3-note-preview:free": 83
     },
     "kinds": {
-     "other": {
-      "label": "その他",
-      "count": 154,
-      "days_with_event": 30,
-      "by_hour_utc": [
-       8,
-       12,
-       9,
-       14,
-       5,
-       20,
-       7,
-       0,
-       4,
-       8,
-       2,
-       7,
-       4,
-       6,
-       1,
-       3,
-       5,
-       9,
-       9,
-       4,
-       1,
-       7,
-       4,
-       5
-      ],
-      "body_templates": [
-       {
-        "text": "openrouter: 本文が空 (推論で枠を使い切った可能性、max_tokens=4000、出力 4000 トークン)",
-        "n": 60
-       },
-       {
-        "text": "openrouter: 本文が空 (推論で枠を使い切った可能性、max_tokens=8000、出力 8000 トークン)",
-        "n": 46
-       },
-       {
-        "text": "openrouter: 返事に choices[0].message.content が無い",
-        "n": 20
-       }
-      ],
-      "details": {},
-      "hours_to_next_success": {
-       "n": 154,
-       "median": 0.2,
-       "p90": 1.5,
-       "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
-      }
-     },
      "timeout": {
       "label": "応答の時間切れ",
-      "count": 72,
-      "days_with_event": 6,
+      "count": 68,
+      "days_with_event": 5,
       "by_hour_utc": [
        4,
        2,
@@ -878,7 +825,7 @@
        4,
        0,
        0,
-       4,
+       0,
        2,
        3,
        4,
@@ -898,13 +845,13 @@
       "body_templates": [
        {
         "text": "The read operation timed out",
-        "n": 72
+        "n": 68
        }
       ],
       "details": {},
       "hours_to_next_success": {
-       "n": 72,
-       "median": 1.1,
+       "n": 68,
+       "median": 1.2,
        "p90": 1.5,
        "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
       }
@@ -946,6 +893,58 @@
        }
       ],
       "details": {}
+     },
+     "other": {
+      "label": "その他",
+      "count": 158,
+      "days_with_event": 31,
+      "by_hour_utc": [
+       8,
+       12,
+       9,
+       14,
+       6,
+       20,
+       7,
+       0,
+       4,
+       8,
+       2,
+       7,
+       4,
+       6,
+       1,
+       3,
+       5,
+       9,
+       9,
+       4,
+       1,
+       8,
+       5,
+       6
+      ],
+      "body_templates": [
+       {
+        "text": "openrouter: 本文が空 (推論で枠を使い切った可能性、max_tokens=4000、出力 4000 トークン)",
+        "n": 65
+       },
+       {
+        "text": "openrouter: 本文が空 (推論で枠を使い切った可能性、max_tokens=8000、出力 8000 トークン)",
+        "n": 46
+       },
+       {
+        "text": "openrouter: 返事に choices[0].message.content が無い",
+        "n": 20
+       }
+      ],
+      "details": {},
+      "hours_to_next_success": {
+       "n": 158,
+       "median": 0.2,
+       "p90": 1.5,
+       "caveat": "当社の次の呼び出しまでの時間を含む (上限そのものの回復時間ではない)"
+      }
      },
      "not_found": {
       "label": "モデルが無い (404)",
@@ -1065,48 +1064,48 @@
    "observed_notes": [],
    "observed": {
     "period": [
-     "2026-10-09",
+     "2026-10-10",
      "2026-11-30"
     ],
     "successful_calls": 0,
-    "failed_calls": 1148,
+    "failed_calls": 1104,
     "failure_rate": 1.0,
     "models_succeeded": {},
     "kinds": {
      "other": {
       "label": "その他",
-      "count": 574,
-      "days_with_event": 42,
+      "count": 552,
+      "days_with_event": 41,
       "by_hour_utc": [
-       27,
+       26,
        19,
        20,
        26,
-       30,
-       26,
+       29,
+       25,
        21,
        19,
-       21,
-       11,
-       20,
+       19,
+       10,
+       19,
+       17,
+       25,
+       19,
        18,
-       28,
        20,
-       20,
-       20,
-       26,
-       22,
-       36,
-       30,
-       33,
+       25,
+       21,
+       35,
+       29,
+       31,
        28,
        27,
-       26
+       24
       ],
       "body_templates": [
        {
         "text": "{\"error\":{\"message\":\"Incorrect API key provided. For details, see:…",
-        "n": 441
+        "n": 419
        },
        {
         "text": "{\"error\":{\"message\":\"Invalid API-key provided. For details, see:…",
@@ -1123,38 +1122,38 @@
      },
      "quota_total": {
       "label": "無料枠の総量を使い切った (Free Quota Only で停止)",
-      "count": 574,
-      "days_with_event": 42,
+      "count": 552,
+      "days_with_event": 41,
       "by_hour_utc": [
-       27,
+       26,
        19,
        20,
        26,
-       30,
-       25,
+       29,
+       24,
        22,
        19,
-       21,
-       11,
-       20,
-       18,
-       28,
        19,
-       21,
-       20,
+       10,
+       19,
+       17,
        25,
-       23,
-       35,
-       30,
+       18,
+       19,
+       20,
+       24,
+       22,
        34,
+       29,
+       32,
        27,
        28,
-       26
+       24
       ],
       "body_templates": [
        {
         "text": "{\"error\":{\"code\":\"AllocationQuota.FreeTierOnly\",\"message\":\"Allocation quota: free tier only\"}}",
-        "n": 574
+        "n": 552
        }
       ],
       "details": {}
