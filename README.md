@@ -26,6 +26,12 @@ These are observations, not the providers' terms. The providers' own documentati
 
 No warranty: the data is provided as is, without warranty of any kind.
 
+## Commercial Feeds & Diagnostics
+
+- Commercial daily JSON feeds (LLM Free-Tier & public IT procurement): https://infraone.jp/en/data/feeds/
+- AI-Readiness Diagnostic (llms.txt / schema.org / catalog): https://infraone.jp/en/agent-ready/
+- Browser-local Cloud Billing Self-Check (connect-src none): https://infraone.jp/en/costdiag/self.html
+
 ---
 
 # LLM 無料枠の観測データ
@@ -49,3 +55,9 @@ No warranty: the data is provided as is, without warranty of any kind.
 観測であって、各事業者の規約ではありません。各事業者の公式の文書が優先します。
 
 無保証: データは現状のまま提供し、いかなる保証もしません。
+
+## 商用データフィード・関連診断
+
+- 商用日次 JSON フィード (LLM API 制限・官公需 IT 調達予算レーダー): https://infraone.jp/data/feeds/
+- AI-Readiness 診断 (llms.txt・schema.org・法人番号/VAT 整合): https://infraone.jp/agent-ready/
+- クラウド請求セルフ診断 (通信ゼロ・ブラウザ内完結): https://infraone.jp/costdiag/self.html
